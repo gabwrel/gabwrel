@@ -13,8 +13,7 @@ def counts(token, end, personal=False):
         login
         contributionsCollection(to:$end) {
           totalCommitContributions
-          totalPullRequestContributions
-          totalPullRequestReviewContributions
+          contributionCalendar { totalContributions }
         }
       }
     }""".replace("SUBJECT", subject)
@@ -33,18 +32,18 @@ def counts(token, end, personal=False):
     if account["login"].lower() != "gabwrel":
         raise ValueError("Use the profile owner's token")
     data = account["contributionsCollection"]
-    return tuple(int(data["total" + key + "Contributions"])
-                 for key in ("Commit", "PullRequest", "PullRequestReview"))
+    return int(data["totalCommitContributions"]), int(data["contributionCalendar"]["totalContributions"])
 
 
 def render(public, owner):
-    commits, prs, reviews = public
-    rows = [("Public commits", commits)]
+    commits, contributions = public
+    rows = [("Visible contributions", contributions), ("Public commits", commits)]
     if owner is not None:
-        if owner < commits:
+        total, calendar = owner
+        if total < commits:
             raise ValueError("Inconsistent commit totals")
-        rows = [("Commits", owner), ("Non-public commits", owner - commits)]
-    rows.extend([("Public pull requests", prs), ("Public reviews", reviews)])
+        rows = [("Total contributions", calendar), ("Total commits", total),
+                ("Public commits", commits), ("Non-public commits", total - commits)]
     lines = []
     for i, (label, value) in enumerate(rows):
         y = 61 + i * 28
@@ -64,5 +63,5 @@ if __name__ == "__main__":
     end = datetime.now(timezone.utc).isoformat(timespec="seconds")
     public = counts(os.environ["GH_TOKEN"], end)
     token = os.getenv("PROFILE_TOKEN")
-    owner = counts(token, end, True)[0] if token else None
+    owner = counts(token, end, True) if token else None
     Path("profile/stats.svg").write_text(render(public, owner))
