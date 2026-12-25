@@ -1,0 +1,30 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214" role="img" aria-labelledby="title">
+<title id="title">John Gabriel Declaro · Full Stack Developer · Philippines</title>
+<style>
+@keyframes flow {to {stroke-dashoffset:-180}}
+@keyframes blink {50% {opacity:.18}}
+@media (prefers-reduced-motion:no-preference){
+.flow {animation:flow 5s linear infinite}
+.cursor {animation:blink 1.6s ease-in-out infinite}
+}
+</style>
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#121626"/><stop offset="1" stop-color="#202347"/></linearGradient>
+<linearGradient id="ink"><stop stop-color="#7dcfff"/><stop offset="1" stop-color="#bb9af7"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#7dcfff" opacity=".24"/></pattern>
+<path id="branch" d="M647 107H960 M696 107C751 107 728 47 787 47H960 M750 107C808 107 785 167 845 167H960"/>
+</defs>
+<rect width="960" height="214" rx="18" fill="url(#bg)"/>
+<rect x="635" width="325" height="214" rx="18" fill="url(#grid)"/>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<use xlink:href="#branch" stroke="#48558a"/>
+<use xlink:href="#branch" class="flow" stroke="url(#ink)" stroke-dasharray="28 152"/>
+<g fill="#191e37" stroke="#7dcfff">
+<circle cx="654" cy="107" r="8"/><circle cx="800" cy="47" r="8"/><circle cx="871" cy="167" r="8"/><circle cx="882" cy="107" r="8"/><circle cx="756" cy="107" r="8"/>
+</g></g>
+<g font-family="monospace" font-size="18" fill="#7dcfff">
+<text x="46" y="55" letter-spacing="2">@gabwrel</text>
+<rect class="cursor" x="155" y="39" width="9" height="19" fill="#bb9af7"/>
+<text x="46" y="122" fill="#f2f5ff" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.8">John Gabriel Declaro</text>
+<text x="47" y="168" font-size="22" fill="#c0caf5">Full Stack Developer <tspan fill="#bb9af7">/</tspan> Philippines</text>
+</g></svg>

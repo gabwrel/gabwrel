@@ -1,56 +1,38 @@
-<h1 align="center">Hi 👋, I'm John Gabriel Declaro</h1>
-<h3 align="center">Full Stack Developer | MERN + Next.js | Philippines 🇵🇭</h3>
-
-<!-- <p align="center">
-  <a href="https://gabwrel.vercel.app">🌐 Portfolio</a> • 
-  <a href="mailto:declarojg@gmail.com">📧 Email</a> • 
-  <a href="https://linkedin.com/in/gabbydeclaro">💼 LinkedIn</a>
-</p> -->
-
----
-
-### 🚀 About Me
-- 💻 Full Stack Developer specializing in **MERN + Next.js**
-- 🧠 Currently learning **NestJS, FastAPI/Python, Jest & Docker**
-- 🎯 Focused on building scalable, high-impact web applications
-
----
-
-### 🛠️ Tech Stack
-
-#### 💻 Frontend
-<p>
-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,chakra,html,css,js,ts" />
-</p>
-
-#### ⚙️ Backend
-<p>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,fastapi,python,mongodb,mysql,postgresql,supabase,firebase" />
-</p>
-
-#### ☁️ Platforms & Commerce
-<p>
-  <img src="https://skillicons.dev/icons?i=vercel,cloudflare,shopify" />
-</p>
-
-#### 🔧 Tools & Others
-<p>
-  <img src="https://skillicons.dev/icons?i=git,postman,docker,figma" />
-</p>
-
----
-
-### 📊 GitHub Stats
 <p align="center">
-  <img height="165" src="./profile/stats.svg" />
-  <img height="165" src="./profile/top-langs.svg" />
-</p>
-
----
-
-### 🤝 Let's Connect
-<p align="center">
-  <a href="https://linkedin.com/in/gabbydeclaro">
-    <img src="https://skillicons.dev/icons?i=linkedin" />
+  <a href="https://gabwrel.dev">
+    <img src="./profile/header.svg" width="100%" alt="John Gabriel Declaro · Full Stack Developer · Philippines" />
   </a>
+</p>
+
+<p align="center">
+  <a href="https://gabwrel.dev"><strong>gabwrel.dev</strong></a>
+  &nbsp; / &nbsp;
+  <a href="https://www.linkedin.com/in/gabbydeclaro/">LinkedIn</a>
+</p>
+
+I build **Shopify apps**, custom storefronts and full-stack web applications with **Next.js** and the **MERN stack**. My work ranges from product configurators and inventory integrations to real-time queues for clinics.
+
+## Skills
+
+**Frontend** · React, Next.js, TypeScript, JavaScript, Tailwind CSS, Chakra UI, HTML, CSS
+
+<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,html,css" height="40" alt="" />
+
+**Backend** · Node.js, Express, NestJS, Python, FastAPI
+
+<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,py,fastapi" height="40" alt="" />
+
+**Data** · MongoDB, PostgreSQL, MySQL, Supabase, Firebase
+
+<img src="https://skillicons.dev/icons?i=mongodb,postgres,mysql,supabase,firebase" height="40" alt="" />
+
+**Commerce & tools** · Shopify apps, Liquid, Docker, Git, Postman, Vercel, Cloudflare, Figma
+
+<img src="https://skillicons.dev/icons?i=docker,git,postman,vercel,cloudflare,figma" height="40" alt="" />
+
+## GitHub activity
+
+<p align="center">
+  <img height="165" src="./profile/stats.svg" alt="GitHub contributions over the past 12 months" />
+  <img height="165" src="./profile/top-langs.svg" alt="Most used languages in public repositories" />
 </p>

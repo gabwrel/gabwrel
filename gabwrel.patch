@@ -1,0 +1,240 @@
+diff --git a/.github/workflows/grs.yml b/.github/workflows/grs.yml
+index cf839f8..a0b6b3d 100644
+--- a/.github/workflows/grs.yml
++++ b/.github/workflows/grs.yml
+@@ -1,8 +1,11 @@
+ name: Update README cards
+ 
+ on:
++  push:
++    branches: [main]
++    paths: ['.github/workflows/grs.yml', 'profile/activity.py']
+   schedule:
+-    - cron: "0 0 * * *"
++    - cron: "27 0 * * *"
+   workflow_dispatch:
+ 
+ jobs:
+@@ -13,13 +16,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@v6
+ 
+-      - name: Generate stats card
+-        uses: stats-organization/github-readme-stats-action@v2
+-        with:
+-          card: stats
+-          options: username=gabwrel&show_icons=true&theme=tokyonight&count_private=true
+-          path: profile/stats.svg
+-          token: ${{ secrets.GITHUB_TOKEN }}
++      - name: Count GitHub contributions
++        env:
++          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
++        run: python3 profile/activity.py
+ 
+       - name: Generate top langs card
+         uses: stats-organization/github-readme-stats-action@v2
+@@ -33,6 +34,7 @@ jobs:
+         run: |
+           git config user.name "github-actions[bot]"
+           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+-          git add profile/*.svg
+-          git commit -m "Update README cards" || exit 0
++          git add profile/stats.svg profile/top-langs.svg
++          git diff --cached --quiet && exit 0
++          git commit -m "Update README cards"
+           git push
+diff --git a/README.md b/README.md
+index c7a5c59..39ddddc 100644
+--- a/README.md
++++ b/README.md
+@@ -1,56 +1,38 @@
+-<h1 align="center">Hi 👋, I'm John Gabriel Declaro</h1>
+-<h3 align="center">Full Stack Developer | MERN + Next.js | Philippines 🇵🇭</h3>
++<p align="center">
++  <a href="https://gabwrel.dev">
++    <img src="./profile/header.svg" width="100%" alt="John Gabriel Declaro · Full Stack Developer · Philippines" />
++  </a>
++</p>
+ 
+-<!-- <p align="center">
+-  <a href="https://gabwrel.vercel.app">🌐 Portfolio</a> • 
+-  <a href="mailto:declarojg@gmail.com">📧 Email</a> • 
+-  <a href="https://linkedin.com/in/gabbydeclaro">💼 LinkedIn</a>
+-</p> -->
++<p align="center">
++  <a href="https://gabwrel.dev"><strong>gabwrel.dev</strong></a>
++  &nbsp; / &nbsp;
++  <a href="https://www.linkedin.com/in/gabbydeclaro/">LinkedIn</a>
++</p>
+ 
+----
++I build **Shopify apps**, custom storefronts and full-stack web applications with **Next.js** and the **MERN stack**. My work ranges from product configurators and inventory integrations to real-time queues for clinics.
+ 
+-### 🚀 About Me
+-- 💻 Full Stack Developer specializing in **MERN + Next.js**
+-- 🧠 Currently learning **NestJS, FastAPI/Python, Jest & Docker**
+-- 🎯 Focused on building scalable, high-impact web applications
++## Skills
+ 
+----
++**Frontend** · React, Next.js, TypeScript, JavaScript, Tailwind CSS, Chakra UI, HTML, CSS
+ 
+-### 🛠️ Tech Stack
++<img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,html,css" height="40" alt="" />
+ 
+-#### 💻 Frontend
+-<p>
+-  <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,chakra,html,css,js,ts" />
+-</p>
++**Backend** · Node.js, Express, NestJS, Python, FastAPI
+ 
+-#### ⚙️ Backend
+-<p>
+-  <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,fastapi,python,mongodb,mysql,postgresql,supabase,firebase" />
+-</p>
++<img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,py,fastapi" height="40" alt="" />
+ 
+-#### ☁️ Platforms & Commerce
+-<p>
+-  <img src="https://skillicons.dev/icons?i=vercel,cloudflare,shopify" />
+-</p>
++**Data** · MongoDB, PostgreSQL, MySQL, Supabase, Firebase
+ 
+-#### 🔧 Tools & Others
+-<p>
+-  <img src="https://skillicons.dev/icons?i=git,postman,docker,figma" />
+-</p>
++<img src="https://skillicons.dev/icons?i=mongodb,postgres,mysql,supabase,firebase" height="40" alt="" />
+ 
+----
++**Commerce & tools** · Shopify apps, Liquid, Docker, Git, Postman, Vercel, Cloudflare, Figma
+ 
+-### 📊 GitHub Stats
+-<p align="center">
+-  <img height="165" src="./profile/stats.svg" />
+-  <img height="165" src="./profile/top-langs.svg" />
+-</p>
++<img src="https://skillicons.dev/icons?i=docker,git,postman,vercel,cloudflare,figma" height="40" alt="" />
+ 
+----
++## GitHub activity
+ 
+-### 🤝 Let's Connect
+ <p align="center">
+-  <a href="https://linkedin.com/in/gabbydeclaro">
+-    <img src="https://skillicons.dev/icons?i=linkedin" />
+-  </a>
++  <img height="165" src="./profile/stats.svg" alt="GitHub contributions over the past 12 months" />
++  <img height="165" src="./profile/top-langs.svg" alt="Most used languages in public repositories" />
+ </p>
+diff --git a/profile/activity.py b/profile/activity.py
+new file mode 100644
+index 0000000..159b2fc
+--- /dev/null
++++ b/profile/activity.py
+@@ -0,0 +1,68 @@
++"""Publish aggregate counts only. Run from the repository root."""
++import json
++import os
++from datetime import datetime, timezone
++from pathlib import Path
++from urllib.request import Request, urlopen
++
++
++def counts(token, end, personal=False):
++    subject = 'viewer' if personal else 'user(login:"gabwrel")'
++    query = """query($end:DateTime!) {
++      SUBJECT {
++        login
++        contributionsCollection(to:$end) {
++          totalCommitContributions
++          totalPullRequestContributions
++          totalPullRequestReviewContributions
++        }
++      }
++    }""".replace("SUBJECT", subject)
++    request = Request("https://api.github.com/graphql",
++                      data=json.dumps({"query": query, "variables": {"end": end}}).encode(),
++                      headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
++    with urlopen(request, timeout=30) as response:
++        payload = json.load(response)
++        if personal and "X-OAuth-Scopes" in response.headers:
++            scopes = response.headers["X-OAuth-Scopes"].replace(" ", "").split(",")
++            if not {"user", "read:user"}.intersection(scopes):
++                raise ValueError("PROFILE_TOKEN needs read:user")
++    if payload.get("errors"):
++        raise ValueError("Could not read GitHub contribution counts")
++    account = payload["data"]["viewer" if personal else "user"]
++    if account["login"].lower() != "gabwrel":
++        raise ValueError("Use the profile owner's token")
++    data = account["contributionsCollection"]
++    return tuple(int(data["total" + key + "Contributions"])
++                 for key in ("Commit", "PullRequest", "PullRequestReview"))
++
++
++def render(public, owner):
++    commits, prs, reviews = public
++    rows = [("Public commits", commits)]
++    if owner is not None:
++        if owner < commits:
++            raise ValueError("Inconsistent commit totals")
++        rows = [("Commits", owner), ("Non-public commits", owner - commits)]
++    rows.extend([("Public pull requests", prs), ("Public reviews", reviews)])
++    lines = []
++    for i, (label, value) in enumerate(rows):
++        y = 61 + i * 28
++        lines.append(f'<text x="22" y="{y}">{label}</text>'
++                     f'<text x="309" y="{y}" text-anchor="end" fill="#7dcfff">{value:,}</text>')
++    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="332" height="165" viewBox="0 0 332 165" role="img">
++<title>GitHub contributions over the past 12 months</title>
++<rect x=".5" y=".5" width="331" height="164" rx="5" fill="#1a1b27" stroke="#e4e2e2"/>
++<g font-family="Segoe UI,Ubuntu,sans-serif" font-size="14" font-weight="600" fill="#c0caf5">
++<text x="22" y="31" font-size="18" fill="#70a5fd">Past 12 months</text>
++{''.join(lines)}
++</g></svg>
++"""
++
++
++if __name__ == "__main__":
++    end = datetime.now(timezone.utc).isoformat(timespec="seconds")
++    public = counts(os.environ["GH_TOKEN"], end)
++    token = os.getenv("PROFILE_TOKEN")
++    owner = counts(token, end, True)[0] if token else None
++    Path("profile/stats.svg").write_text(render(public, owner))
+diff --git a/profile/header.svg b/profile/header.svg
+new file mode 100644
+index 0000000..016ba79
+--- /dev/null
++++ b/profile/header.svg
+@@ -0,0 +1,30 @@
++<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214" role="img" aria-labelledby="title">
++<title id="title">John Gabriel Declaro · Full Stack Developer · Philippines</title>
++<style>
++@keyframes flow {to {stroke-dashoffset:-180}}
++@keyframes blink {50% {opacity:.18}}
++@media (prefers-reduced-motion:no-preference){
++.flow {animation:flow 5s linear infinite}
++.cursor {animation:blink 1.6s ease-in-out infinite}
++}
++</style>
++<defs>
++<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#121626"/><stop offset="1" stop-color="#202347"/></linearGradient>
++<linearGradient id="ink"><stop stop-color="#7dcfff"/><stop offset="1" stop-color="#bb9af7"/></linearGradient>
++<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#7dcfff" opacity=".24"/></pattern>
++<path id="branch" d="M647 107H960 M696 107C751 107 728 47 787 47H960 M750 107C808 107 785 167 845 167H960"/>
++</defs>
++<rect width="960" height="214" rx="18" fill="url(#bg)"/>
++<rect x="635" width="325" height="214" rx="18" fill="url(#grid)"/>
++<g fill="none" stroke-width="3" stroke-linecap="round">
++<use xlink:href="#branch" stroke="#48558a"/>
++<use xlink:href="#branch" class="flow" stroke="url(#ink)" stroke-dasharray="28 152"/>
++<g fill="#191e37" stroke="#7dcfff">
++<circle cx="654" cy="107" r="8"/><circle cx="800" cy="47" r="8"/><circle cx="871" cy="167" r="8"/><circle cx="882" cy="107" r="8"/><circle cx="756" cy="107" r="8"/>
++</g></g>
++<g font-family="monospace" font-size="18" fill="#7dcfff">
++<text x="46" y="55" letter-spacing="2">@gabwrel</text>
++<rect class="cursor" x="155" y="39" width="9" height="19" fill="#bb9af7"/>
++<text x="46" y="122" fill="#f2f5ff" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.8">John Gabriel Declaro</text>
++<text x="47" y="168" font-size="22" fill="#c0caf5">Full Stack Developer <tspan fill="#bb9af7">/</tspan> Philippines</text>
++</g></svg>
