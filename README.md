@@ -33,6 +33,6 @@ I build **Shopify apps**, custom storefronts and full-stack web applications wit
 ## GitHub activity
 
 <p align="center">
-  <img height="165" src="./profile/stats.svg" alt="GitHub contributions over the past 12 months" />
+  <img height="165" src="https://raw.githubusercontent.com/gabwrel/gabwrel/main/profile/stats.svg?v=calendar2" alt="GitHub contributions over the past 12 months" />
   <img height="165" src="./profile/top-langs.svg" alt="Most used languages in public repositories" />
 </p>
