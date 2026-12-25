@@ -1,8 +1,11 @@
 name: Update README cards
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/grs.yml', 'profile/activity.py']
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "27 0 * * *"
   workflow_dispatch:
 
 jobs:
@@ -13,13 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=gabwrel&show_icons=true&theme=tokyonight&count_private=true
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Count GitHub contributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python3 profile/activity.py
 
       - name: Generate top langs card
         uses: stats-organization/github-readme-stats-action@v2
@@ -33,6 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "Update README cards" || exit 0
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update README cards"
           git push
