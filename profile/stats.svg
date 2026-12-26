@@ -3,5 +3,5 @@
 <rect x=".5" y=".5" width="331" height="164" rx="5" fill="#1a1b27" stroke="#e4e2e2"/>
 <g font-family="Segoe UI,Ubuntu,sans-serif" font-size="14" font-weight="600" fill="#c0caf5">
 <text x="22" y="31" font-size="18" fill="#70a5fd">Past 12 months</text>
-<text x="22" y="61">Total contributions</text><text x="309" y="61" text-anchor="end" fill="#7dcfff">2,650</text><text x="22" y="89">Total commits</text><text x="309" y="89" text-anchor="end" fill="#7dcfff">2,557</text><text x="22" y="117">Public commits</text><text x="309" y="117" text-anchor="end" fill="#7dcfff">81</text><text x="22" y="145">Non-public commits</text><text x="309" y="145" text-anchor="end" fill="#7dcfff">2,476</text>
+<text x="22" y="61">Total contributions</text><text x="309" y="61" text-anchor="end" fill="#7dcfff">2,869</text><text x="22" y="89">Total commits</text><text x="309" y="89" text-anchor="end" fill="#7dcfff">2,776</text><text x="22" y="117">Public commits</text><text x="309" y="117" text-anchor="end" fill="#7dcfff">300</text><text x="22" y="145">Non-public commits</text><text x="309" y="145" text-anchor="end" fill="#7dcfff">2,476</text>
 </g></svg>
