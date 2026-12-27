@@ -10,9 +10,16 @@
   <a href="https://www.linkedin.com/in/gabbydeclaro/">LinkedIn</a>
 </p>
 
-I'm a **full-stack web developer** based in the Philippines. I build interfaces with **React and Next.js**, develop APIs with **Node.js and Express**, and work with **MongoDB and PostgreSQL**.
+I'm a **full-stack web developer** based in Iloilo, Philippines. I lead development of an electronic medical records system at Aurevia Data Solutions. I've also built software for government teams and mentored developers during their internships.
 
-I've built real-time queue systems for clinics, interactive PC configurators, and integrations that sync inventory across online stores and supplier systems.
+**I'm open to collaborations.** If you're building a web app or need a hand with an API or integration, [tell me about your project](https://gabwrel.dev/#contact).
+
+## Selected projects
+
+- **[Scentify](https://gabwrel.dev/#/projects/scentify)** · A perfume shop concept where shoppers can pick a scent note and find fragrances that share it. I built the storefront, checkout, and seller dashboard with Next.js, Cloudflare Workers, and D1.
+- **[RentaLaro](https://gabwrel.dev/#/projects/rentalaro)** · A car rental platform I'm building with React and Firebase. Customers can check availability, book a car, and pay through Stripe. Operators manage the fleet from a dashboard.
+
+[Explore more projects](https://gabwrel.dev/#/projects)
 
 ## Skills
 
