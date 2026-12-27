@@ -1,5 +1,5 @@
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214" role="img" aria-labelledby="title">
-<title id="title">John Gabriel Declaro · Full Stack Developer · Philippines</title>
+<title id="title">John Gabriel Declaro · Full Stack Web Developer · Philippines</title>
 <style>
 @keyframes flow {to {stroke-dashoffset:-180}}
 @keyframes blink {50% {opacity:.18}}
@@ -26,5 +26,5 @@
 <text x="46" y="55" letter-spacing="2">@gabwrel</text>
 <rect class="cursor" x="155" y="39" width="9" height="19" fill="#bb9af7"/>
 <text x="46" y="122" fill="#f2f5ff" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.8">John Gabriel Declaro</text>
-<text x="47" y="168" font-size="22" fill="#c0caf5">Full Stack Developer <tspan fill="#bb9af7">/</tspan> Philippines</text>
+<text x="47" y="168" font-size="22" fill="#c0caf5">Full Stack Web Developer <tspan fill="#bb9af7">/</tspan> Philippines</text>
 </g></svg>
