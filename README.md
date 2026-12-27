@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://gabwrel.dev">
-    <img src="./profile/header.svg" width="100%" alt="John Gabriel Declaro · Full Stack Developer · Philippines" />
+    <img src="./profile/header.svg" width="100%" alt="John Gabriel Declaro · Full Stack Web Developer · Philippines" />
   </a>
 </p>
 
@@ -10,7 +10,9 @@
   <a href="https://www.linkedin.com/in/gabbydeclaro/">LinkedIn</a>
 </p>
 
-I build **Shopify apps**, custom storefronts and full-stack web applications with **Next.js** and the **MERN stack**. My work ranges from product configurators and inventory integrations to real-time queues for clinics.
+I'm a **full-stack web developer** based in the Philippines. I build interfaces with **React and Next.js**, develop APIs with **Node.js and Express**, and work with **MongoDB and PostgreSQL**.
+
+I've built real-time queue systems for clinics, interactive PC configurators, and integrations that sync inventory across online stores and supplier systems.
 
 ## Skills
 
@@ -26,7 +28,7 @@ I build **Shopify apps**, custom storefronts and full-stack web applications wit
 
 <img src="https://skillicons.dev/icons?i=mongodb,postgres,mysql,supabase,firebase" height="40" alt="" />
 
-**Commerce & tools** · Shopify apps, Liquid, Docker, Git, Postman, Vercel, Cloudflare, Figma
+**Tools & platforms** · Docker, Git, Postman, Vercel, Cloudflare, Figma, Shopify apps, Liquid
 
 <img src="https://skillicons.dev/icons?i=docker,git,postman,vercel,cloudflare,figma" height="40" alt="" />
 
